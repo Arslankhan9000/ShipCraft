@@ -1,0 +1,20 @@
+# OS & Editor Junk
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Node / Local Tooling
+node_modules/
+npm-debug.log*
+.npm/
+
+# Environment & Local Secrets
+.env
+.env.local
+.env.*.local
+
+# Temporary test outputs
+tmp/
+*.tmp

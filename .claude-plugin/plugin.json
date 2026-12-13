@@ -1,0 +1,19 @@
+{
+  "name": "shipcraft",
+  "version": "1.0.0",
+  "description": "Universal AI product engineering skill system: discovery, competitor intelligence, UX/UI, system architecture, production engineering, security audits, QA, CI/CD, and 7-hat product audits.",
+  "author": {
+    "name": "ShipCraft Contributors"
+  },
+  "license": "MIT",
+  "keywords": [
+    "product-engineering",
+    "skills",
+    "architecture",
+    "ux",
+    "security",
+    "testing",
+    "audit"
+  ],
+  "skills": "./skills/"
+}

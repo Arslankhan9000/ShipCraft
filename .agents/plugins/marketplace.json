@@ -1,0 +1,13 @@
+{
+  "name": "shipcraft",
+  "version": "1.0.0",
+  "plugins": [
+    {
+      "name": "shipcraft",
+      "description": "Universal AI product engineering skill system (20 modular agentskills.io skills, 50-product knowledge base, adaptive templates, and 7-hat product audit).",
+      "path": "./",
+      "skills": "./skills/",
+      "license": "MIT"
+    }
+  ]
+}

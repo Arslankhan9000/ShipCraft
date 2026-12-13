@@ -1,0 +1,20 @@
+{
+  "name": "shipcraft",
+  "displayName": "ShipCraft",
+  "version": "1.0.0",
+  "description": "Universal AI product engineering skill system from idea discovery to production-grade software.",
+  "author": {
+    "name": "ShipCraft Contributors"
+  },
+  "license": "MIT",
+  "keywords": [
+    "product-engineering",
+    "discovery",
+    "architecture",
+    "ux",
+    "security",
+    "testing"
+  ],
+  "skills": "./skills/",
+  "rules": "./adapters/cursor/"
+}

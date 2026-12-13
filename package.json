@@ -1,0 +1,57 @@
+{
+  "name": "shipcraft",
+  "version": "1.0.0",
+  "description": "Universal AI Product Engineering Skill System — from idea discovery to production-grade software.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "shipcraft": "./scripts/install.mjs"
+  },
+  "files": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "GEMINI.md",
+    "LICENSE",
+    "README.md",
+    "CREDITS.md",
+    "CHANGELOG.md",
+    "gemini-extension.json",
+    "install.sh",
+    ".agents/",
+    ".antigravity-plugin/",
+    ".claude-plugin/",
+    ".codex-plugin/",
+    ".cursor-plugin/",
+    ".kimi-plugin/",
+    "hooks/",
+    "core/",
+    "skills/",
+    "references/",
+    "templates/",
+    "workflows/",
+    "adapters/",
+    "scripts/"
+  ],
+  "keywords": [
+    "ai-agents",
+    "agent-skills",
+    "agentskills",
+    "claude-code",
+    "codex",
+    "gemini-cli",
+    "antigravity",
+    "cursor",
+    "github-copilot",
+    "windsurf",
+    "product-engineering"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build:adapters": "node scripts/build-adapters.mjs",
+    "doctor": "node scripts/doctor.mjs",
+    "search-kb": "node scripts/search-kb.mjs",
+    "test": "node tests/run-all.mjs"
+  }
+}

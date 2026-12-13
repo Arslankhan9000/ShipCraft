@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0.0",
+  "last_verified": "2026-12-14",
+  "total_products": 50,
+  "usage": "Query by category or keyword via `node scripts/search-kb.mjs <query>` and load only the 1-2 relevant category files (2-3 leaders) into context.",
+  "categories": [
+    {
+      "id": "consumer-social-media",
+      "name": "Consumer Social & Content Networks",
+      "file": "references/industry-products/consumer-social-media.md",
+      "keywords": ["social", "feed", "ugc", "ranking", "community", "moderation", "short-video", "media"],
+      "products": ["Instagram", "TikTok", "X", "Reddit", "Facebook"]
+    },
+    {
+      "id": "video-media-streaming",
+      "name": "Video, Audio & Live Media Streaming",
+      "file": "references/industry-products/video-media-streaming.md",
+      "keywords": ["video", "audio", "streaming", "cdn", "transcoding", "live", "recommendations", "playback"],
+      "products": ["YouTube", "Netflix", "Spotify", "Twitch"]
+    },
+    {
+      "id": "messaging-realtime",
+      "name": "Messaging & Real-Time Communication",
+      "file": "references/industry-products/messaging-realtime.md",
+      "keywords": ["chat", "messaging", "realtime", "websocket", "e2ee", "voice", "presence", "notifications"],
+      "products": ["WhatsApp", "Slack", "Discord", "Telegram"]
+    },
+    {
+      "id": "marketplaces-mobility",
+      "name": "Marketplaces, Logistics & Mobility",
+      "file": "references/industry-products/marketplaces-mobility.md",
+      "keywords": ["marketplace", "booking", "geospatial", "dispatch", "ecommerce", "trust", "search", "logistics"],
+      "products": ["Amazon", "Uber", "Airbnb", "DoorDash", "Booking.com"]
+    },
+    {
+      "id": "fintech-payments",
+      "name": "Fintech, Payments & Financial Infrastructure",
+      "file": "references/industry-products/fintech-payments.md",
+      "keywords": ["fintech", "payments", "ledger", "banking", "idempotency", "compliance", "kyc", "billing"],
+      "products": ["Stripe", "Revolut", "Wise", "Plaid", "Coinbase"]
+    },
+    {
+      "id": "productivity-collaboration",
+      "name": "Productivity, Design & Collaborative Workspaces",
+      "file": "references/industry-products/productivity-collaboration.md",
+      "keywords": ["saas", "workspace", "local-first", "sync", "crdt", "canvas", "issue-tracker", "docs"],
+      "products": ["Notion", "Figma", "Linear", "Miro", "Atlassian Jira"]
+    },
+    {
+      "id": "developer-platforms",
+      "name": "Developer Platforms, Cloud & Observability",
+      "file": "references/industry-products/developer-platforms.md",
+      "keywords": ["devtools", "git", "ci-cd", "edge", "serverless", "postgres", "observability", "api"],
+      "products": ["GitHub", "Vercel", "Cloudflare", "Supabase", "Datadog"]
+    },
+    {
+      "id": "ecommerce-saas",
+      "name": "Commerce Platforms & B2B SaaS",
+      "file": "references/industry-products/ecommerce-saas.md",
+      "keywords": ["commerce", "storefront", "crm", "support", "multi-tenant", "plugins", "webhooks", "b2b"],
+      "products": ["Shopify", "Intercom", "HubSpot", "Salesforce"]
+    },
+    {
+      "id": "consumer-learning-health",
+      "name": "Consumer Learning, Fitness & Health",
+      "file": "references/industry-products/consumer-learning-health.md",
+      "keywords": ["edtech", "gamification", "streaks", "habit", "fitness", "health", "retention", "mobile"],
+      "products": ["Duolingo", "Strava", "Headspace", "Apple Health"]
+    },
+    {
+      "id": "ai-native-products",
+      "name": "AI-Native Applications & Developer Agents",
+      "file": "references/industry-products/ai-native-products.md",
+      "keywords": ["ai", "llm", "rag", "citations", "streaming-ui", "coding-agent", "generation", "evals"],
+      "products": ["ChatGPT", "Perplexity", "Cursor", "Midjourney", "Claude"]
+    },
+    {
+      "id": "os-ecosystem-leaders",
+      "name": "OS, Platform & Hyperscale Engineering Leaders",
+      "file": "references/industry-products/os-ecosystem-leaders.md",
+      "keywords": ["hig", "material", "design-system", "monorepo", "reliability", "sre", "privacy", "platform"],
+      "products": ["Apple", "Google", "Microsoft", "Meta"]
+    }
+  ]
+}

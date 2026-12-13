@@ -1,0 +1,15 @@
+{
+  "name": "shipcraft-marketplace",
+  "owner": {
+    "name": "ShipCraft Contributors"
+  },
+  "plugins": [
+    {
+      "name": "shipcraft",
+      "source": "./",
+      "description": "Universal AI product engineering skill system from idea discovery to production-grade software.",
+      "version": "1.0.0",
+      "license": "MIT"
+    }
+  ]
+}
