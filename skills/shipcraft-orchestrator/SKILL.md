@@ -1,44 +1,41 @@
 ---
 name: shipcraft-orchestrator
-description: Master workflow router and phase-gate enforcer for ShipCraft. Use whenever starting a new product, researching a product opportunity, improving an existing application, or auditing a codebase end-to-end. Do not use for trivial one-line edits or simple Q&A.
+description: Master 4-Mode workflow router, adaptive execution profile selector (Standard/Guided/Constrained), and phase-gate enforcer for ShipCraft. Use when creating a new product (Mode A), improving/modernizing an existing app (Mode B), auditing an app (Mode C), or auditing/improving an AI skill (Mode D). Do not use for trivial one-line edits or simple Q&A.
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "2.0.0"
   phase: "all"
   category: "orchestration"
 ---
 
-# ShipCraft Orchestrator
+# ShipCraft Orchestrator (4-Mode + Model Elevation Router)
 
-Route the user's request to the right workflow, detect runtime capabilities, and enforce all mandatory quality gates so the agent operates like a complete product organization.
+Route every non-trivial request to the right Operating Mode, adapt execution to the active model's capabilities, and enforce mandatory quality gates.
 
 ## When to Use / Not Use
-- **Use:** New product ideas, "find me an idea to build", major feature builds, full-stack/mobile/web/backend projects, brownfield upgrades, or holistic product audits.
-- **Do not use:** One-line bug fixes, formatting tweaks, or pure conceptual questions.
+- **Use:** Mode A (New product / idea discovery), Mode B (Improve / redesign / optimize / modernize existing app), Mode C (Audit existing product), Mode D (Audit / improve an AI skill).
+- **Do not use:** One-line bug fixes, formatting tweaks, or pure conceptual Q&A.
 
 ## Inputs
-- User's initial prompt, existing repository (if any), and runtime tool availability.
+- User prompt, existing repository or skill path (if any), and runtime tool/model capabilities.
 
 ## Execution Steps
-1. **Load Constitution & Probe Capabilities:** Follow `../../core/00-operating-constitution.md` and `../../core/02-capability-detection.md`. Note available tools (web search, browser, shell, subagents) and record any degraded fallbacks.
-2. **Classify Request & Select Workflow:**
-   - User wants an idea discovered → `../../workflows/research-idea.md` (`product-discovery` + `market-research`).
-   - New product (general / web / mobile / backend) → `../../workflows/new-product.md` (+ platform overlay `build-web-app.md`, `build-mobile-app.md`, or `build-backend.md`).
-   - Existing project improvement → `../../workflows/improve-existing-product.md` (`existing-project-improvement`).
-   - Standalone audit → `../../workflows/audit-existing-project.md` (`product-audit` + `security-audit`).
-3. **Enforce Hard Gates (`../../core/01-lifecycle-and-gates.md`):**
-   - **Hard Gate 1 (After Phase 2):** Never start planning/coding until the user selects a validated idea or confirms the problem definition.
-   - **Hard Gate 2 (After Phase 6):** Never write production code until requirements, key flows, UX direction, tech stack, and acceptance criteria are explicitly approved by the user.
-   - **Hard Gate 3 (Phase 11):** Never declare a product complete until `product-audit` (7-hat audit) runs and all Critical/High in-scope defects are resolved.
-4. **Load Skills Progressively:** Activate only the skills required for the active phase; never dump all 20 skills into context simultaneously.
-5. **Maintain Traceability:** Ensure decisions in `docs/` stay synchronized with code and tests.
+1. **Load Constitution & Probe Capabilities:** Apply `../../core/00-operating-constitution.md` and `../../core/02-capability-detection.md`. Record available tools and degraded fallbacks.
+2. **Select Execution Profile (`../../core/07-model-elevation-profiles.md`):**
+   - `Standard` (frontier model + full tools), `Guided` (explicit numbered checkpoints), or `Constrained` (small/weak model or tight context: single micro-step per turn + mandatory `.shipcraft-state.md` Running Anchor).
+3. **Route to the Correct Operating Mode:**
+   - **Mode A (Create New Product):** `../../workflows/new-product.md` or `../../workflows/research-idea.md` (+ `build-web-app.md`, `build-mobile-app.md`, `build-backend.md`).
+   - **Mode B (Improve / Modernize Existing Product):** `../../workflows/improve-existing-product.md`, `../../workflows/redesign-product.md`, `../../workflows/optimize-performance.md`, `../../workflows/secure-product.md`, or `../../workflows/modernize-legacy.md`.
+   - **Mode C (Audit Existing Product — Non-Destructive):** `../../workflows/audit-existing-project.md` (`existing-product-audit` + 13-dimension 0–100 rubric).
+   - **Mode D (Audit / Improve AI Skills):** `../../workflows/audit-skill.md` or `../../workflows/improve-skill.md` (`skill-audit`, `skill-improvement`, `scripts/audit-skill.mjs`).
+4. **Enforce 8-Pass Loop & Hard Gates (`../../core/01-lifecycle-and-gates.md`, `../../core/06-multi-pass-engineering.md`):**
+   - **Hard Gate 1:** Never plan/code before Discovery/Baseline is confirmed.
+   - **Hard Gate 2:** Never write production code or break contracts before user approves spec/plan/stack.
+   - **Hard Gate 3:** Never declare completion before verification + final audit pass.
+5. **Load Skills Progressively:** Load only the 1–2 skills needed for the active phase; maintain `.shipcraft-state.md` on multi-turn or constrained runs.
 
 ## Outputs
-- Active workflow plan, phase-gate checklist, and handoff to the active phase skill.
-
-## Worked Example
-- *User:* "Build me a habit tracker app."
-- *Action:* Do **not** scaffold code. Route to `workflows/new-product.md` → invoke `product-discovery` to ask 3–4 focused questions (target user, pain with existing trackers, platform, monetization) and challenge differentiation before research.
+- Selected Mode, Execution Profile, active workflow plan, and handoff to the active phase skill.
 
 ## Validation & Exit Criteria
-- Correct workflow selected, capabilities probed, no hard gate bypassed, and user explicitly approved progression at Gates 1 and 2.
+- Mode & profile explicitly chosen; capabilities probed; zero hard gates bypassed; state anchor updated if `Guided`/`Constrained`.

@@ -1,7 +1,7 @@
 {
   "name": "shipcraft",
-  "version": "1.0.0",
-  "description": "Universal AI Product Engineering Skill System — from idea discovery to production-grade software.",
+  "version": "2.0.0",
+  "description": "Universal AI Product Engineering, Modernization & Intelligence System — create, improve, audit, and modernize products and AI skills across every major coding agent and model tier.",
   "type": "module",
   "license": "MIT",
   "bin": {
@@ -15,6 +15,7 @@
     "README.md",
     "CREDITS.md",
     "CHANGELOG.md",
+    "SECURITY.md",
     "gemini-extension.json",
     "install.sh",
     ".agents/",
@@ -30,6 +31,7 @@
     "templates/",
     "workflows/",
     "adapters/",
+    "benchmarks/",
     "scripts/"
   ],
   "keywords": [
@@ -43,12 +45,15 @@
     "cursor",
     "github-copilot",
     "windsurf",
-    "product-engineering"
+    "product-engineering",
+    "legacy-modernization",
+    "skill-audit"
   ],
   "engines": {
     "node": ">=18.0.0"
   },
   "scripts": {
+    "audit-skill": "node scripts/audit-skill.mjs",
     "build:adapters": "node scripts/build-adapters.mjs",
     "doctor": "node scripts/doctor.mjs",
     "search-kb": "node scripts/search-kb.mjs",

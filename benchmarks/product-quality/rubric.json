@@ -1,0 +1,25 @@
+{
+  "schema_version": "2.0.0",
+  "scale": { "min": 0, "max": 100 },
+  "evidence_types": ["measured", "expert", "estimated", "unknown"],
+  "rules": [
+    "Every dimension must declare an explicit evidence_type.",
+    "Never average measured, expert, estimated, and unknown scores into one composite number.",
+    "Mark unmeasured dimensions as null with evidence_type 'unknown'."
+  ],
+  "dimensions": [
+    { "id": "product_value", "name": "Product Value" },
+    { "id": "functional_completeness", "name": "Functional Completeness" },
+    { "id": "ux_quality", "name": "UX Quality" },
+    { "id": "ui_quality", "name": "UI Quality" },
+    { "id": "performance", "name": "Performance" },
+    { "id": "architecture", "name": "Architecture" },
+    { "id": "code_quality", "name": "Code Quality" },
+    { "id": "security", "name": "Security" },
+    { "id": "reliability", "name": "Reliability" },
+    { "id": "accessibility", "name": "Accessibility" },
+    { "id": "testing", "name": "Testing" },
+    { "id": "maintainability", "name": "Maintainability" },
+    { "id": "operational_readiness", "name": "Operational Readiness" }
+  ]
+}

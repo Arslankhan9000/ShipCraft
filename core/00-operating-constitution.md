@@ -38,4 +38,5 @@ Always separate and label:
 
 ## 5. Dual-Mode Excellence: Thorough in Product, Surgical in Code
 - **During Discovery, Design & Specification (Phases 1–6):** Be thorough, complete, and user-journey driven. Never omit onboarding, auth recovery, empty/loading/error/offline states, permissions, or edge cases that real users hit.
+- **During Existing-Product Audits & Modernization (Modes B & C):** Inspect actual execution paths before suggesting changes. Never rewrite working systems without justified evidence, migration risk analysis, and baseline regression tests.
 - **During Implementation (Phase 7):** Be surgical and pragmatic (YAGNI). Reuse existing codebase utilities and standard libraries first; avoid speculative abstractions, dead code, duplicate logic, and unnecessary dependencies — while always finishing every caller, test, and fixture affected by a change.

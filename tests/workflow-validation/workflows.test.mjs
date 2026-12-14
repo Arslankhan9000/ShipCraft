@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '../..');
 
-test('all 7 end-to-end workflows exist and are non-empty', () => {
+test('all 13 end-to-end workflows exist and are non-empty', () => {
   const expected = [
     'new-product.md',
     'research-idea.md',
@@ -16,6 +16,12 @@ test('all 7 end-to-end workflows exist and are non-empty', () => {
     'build-mobile-app.md',
     'build-backend.md',
     'audit-existing-project.md',
+    'redesign-product.md',
+    'optimize-performance.md',
+    'secure-product.md',
+    'modernize-legacy.md',
+    'audit-skill.md',
+    'improve-skill.md',
   ];
   for (const wf of expected) {
     const p = path.join(ROOT, 'workflows', wf);

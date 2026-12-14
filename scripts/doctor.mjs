@@ -119,6 +119,15 @@ for (const a of [
   }
 }
 
+// 5. Check V2 benchmark schemas
+for (const b of [
+  'benchmarks/skill-quality/scenarios.json',
+  'benchmarks/product-quality/rubric.json',
+  'benchmarks/model-compatibility/profiles.json',
+]) {
+  checkJson(b);
+}
+
 console.log(`ShipCraft Doctor Report`);
 console.log(`  Skills checked:    ${skillDirs.length}`);
 console.log(`  Manifests checked: ${manifests.length}`);

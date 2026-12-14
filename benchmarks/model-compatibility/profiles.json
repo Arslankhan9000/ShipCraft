@@ -1,0 +1,28 @@
+{
+  "schema_version": "2.0.0",
+  "profiles": {
+    "standard": {
+      "target_models": "Frontier reasoning models with >=128k context and reliable tool calling",
+      "max_concurrent_skills": 2,
+      "allow_parallel_subagents": true,
+      "require_state_anchor_file": false,
+      "quality_standard": "full"
+    },
+    "guided": {
+      "target_models": "Mid-tier models needing explicit numbered checklists and step verification",
+      "max_concurrent_skills": 1,
+      "allow_parallel_subagents": false,
+      "require_state_anchor_file": true,
+      "quality_standard": "full"
+    },
+    "constrained": {
+      "target_models": "Smaller/weaker/local models (7B-35B) or tight context windows (8k-32k)",
+      "max_concurrent_skills": 1,
+      "max_file_read_lines_per_step": 100,
+      "allow_parallel_subagents": false,
+      "require_state_anchor_file": true,
+      "state_anchor_file": ".shipcraft-state.md",
+      "quality_standard": "full"
+    }
+  }
+}

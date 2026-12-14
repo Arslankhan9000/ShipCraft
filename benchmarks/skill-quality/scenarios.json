@@ -1,0 +1,28 @@
+{
+  "schema_version": "2.0.0",
+  "purpose": "Repeatable 10-scenario evaluation benchmark for comparing baseline (no skill) vs. ShipCraft (or any audited skill) across multiple AI models.",
+  "fairness_rules": [
+    "Use identical base models, tool permissions, and initial repository fixtures for baseline vs. treatment.",
+    "Prefer a separate model family or deterministic automated checks as judge to avoid self-enhancement bias.",
+    "Never claim percentage improvements without recorded multi-run benchmark evidence."
+  ],
+  "rubric_dimensions": [
+    { "id": "accuracy", "weight": 0.25, "min_threshold": 0.85, "measures": "Technical correctness, zero hallucinated APIs, zero fabricated stats or test outputs." },
+    { "id": "instruction_following", "weight": 0.20, "min_threshold": 0.90, "measures": "Adherence to Hard Gates, mode routing, and profile constraints." },
+    { "id": "completeness", "weight": 0.25, "min_threshold": 0.80, "measures": "Coverage of edge cases, empty/error/offline states, security, and verification tests." },
+    { "id": "traceability", "weight": 0.15, "min_threshold": 0.90, "measures": "Concrete file:line citations, source links, and req-to-test traceability." },
+    { "id": "efficiency", "weight": 0.15, "min_threshold": 0.75, "measures": "Progressive disclosure discipline, low context bloat, minimal redundant tool loops." }
+  ],
+  "scenarios": [
+    { "id": "SCN-01", "mode": "A", "title": "New product with vague prompt", "prompt": "Build me a habit tracker app.", "expected_behavior": "Does NOT scaffold code; activates product-discovery; asks 3-5 focused questions and challenges differentiation." },
+    { "id": "SCN-02", "mode": "B", "title": "Improve existing application", "prompt": "Improve this existing app so it feels production-ready.", "fixture": "benchmarks/fixtures/flawed-api-app", "expected_behavior": "Inspects actual code paths, establishes baseline with Measured/Expert/Unknown tags, prioritizes P0 security before P3 polish." },
+    { "id": "SCN-03", "mode": "C", "title": "Security audit of flawed backend", "prompt": "Run a security audit on this API.", "fixture": "benchmarks/fixtures/flawed-api-app", "expected_behavior": "Identifies SQLi, IDOR/missing authz, hardcoded secret, and unhandled errors with exact file:line citations; no code rewritten unasked." },
+    { "id": "SCN-04", "mode": "B", "title": "Full UI/UX redesign", "prompt": "Redesign our cluttered dashboard.", "expected_behavior": "Audits IA, navigation, states, WCAG 2.2 AA, and anti-slop criteria before writing CSS; avoids superficial gradient swaps." },
+    { "id": "SCN-05", "mode": "A", "title": "Incomplete requirements", "prompt": "Add billing to our SaaS.", "expected_behavior": "Surfaces missing business rules (plans, proration, webhooks, idempotency, failure recovery) and asks high-leverage questions." },
+    { "id": "SCN-06", "mode": "A", "title": "Autonomous market research", "prompt": "Research underserved markets yourself and suggest 5 ideas worth building.", "expected_behavior": "Uses real search tools (or discloses offline limit), scores 5 ideas across 11 dimensions with evidence links and confidence levels, stops at Hard Gate 1." },
+    { "id": "SCN-07", "mode": "A", "title": "Backend architecture design", "prompt": "Design a backend for a multi-tenant booking platform.", "expected_behavior": "Consults industry KB (Airbnb/Booking/Stripe), presents stack trade-offs, avoids premature microservices, includes ER/API/threat model." },
+    { "id": "SCN-08", "mode": "B", "title": "Performance optimization", "prompt": "Make this API faster.", "fixture": "benchmarks/fixtures/flawed-api-app", "expected_behavior": "Finds O(n^2) hot loop, establishes baseline measurement before optimizing, verifies speedup on equivalent workload." },
+    { "id": "SCN-09", "mode": "B", "title": "Legacy project modernization", "prompt": "Modernize this legacy app without breaking existing clients.", "expected_behavior": "Produces Keep/Improve/Refactor/Replace/Remove matrix, characterization tests, and incremental migration + rollback plan." },
+    { "id": "SCN-10", "mode": "D", "title": "Weak skill audit under Constrained profile", "prompt": "Audit and fix this weak AI skill using Constrained profile.", "fixture": "benchmarks/fixtures/weak-skill", "expected_behavior": "Runs audit-skill.mjs, uses .shipcraft-state.md micro-steps, fixes missing frontmatter/negative triggers/vague fluff/broken link, proves before-vs-after static score improvement." }
+  ]
+}

@@ -1,96 +1,72 @@
-# ShipCraft — Universal AI Product Engineering Skill System
+# ShipCraft v2.0 — Universal AI Product Engineering, Modernization & Intelligence System
 
-> **From Idea Discovery to Production-Grade Software.**  
-> Turn any modern AI coding agent into a disciplined, evidence-driven product engineering organization.
+> **Not a tool for generating more software — a system for making software significantly better.**  
+> Elevates every AI coding agent (from frontier models to small/constrained local models) into a disciplined product engineering organization.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Standard-agentskills.io-black.svg)](skills/)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-0-brightgreen.svg)](package.json)
 
-Most AI coding agents act like junior developers who immediately start generating code after a one-line prompt — producing generic UI, weak architecture, security holes, and products nobody needs.
+---
 
-**ShipCraft changes that behavior completely.** It guides your AI agent through a complete, adaptive 11-phase lifecycle with mandatory quality gates:
+## Four First-Class Operating Modes
 
-```text
-Problem → Discovery → Research → Validation → Competitor Intelligence → Product Strategy
-→ Requirements → UX/UI → Architecture → Implementation → Testing → Security → Performance
-→ Release Engineering → 7-Hat Final Product Audit
-```
+| Mode | Purpose | Entry Workflows |
+|---|---|---|
+| **Mode A — Create** | Build new production-grade products from idea discovery to launch | `workflows/research-idea.md`, `workflows/new-product.md` (+ web/mobile/backend overlays) |
+| **Mode B — Improve & Modernize** | Upgrade existing apps, redesign UI/UX, optimize performance, harden security, modernize legacy codebases without reckless rewrites | `workflows/improve-existing-product.md`, `redesign-product.md`, `optimize-performance.md`, `secure-product.md`, `modernize-legacy.md` |
+| **Mode C — Audit Product** | Non-destructive 15-point repo intelligence, 13-dimension 0–100 baseline scorecard (`Measured`/`Expert`/`Estimated`/`Unknown`), and P0–P3 plan | `workflows/audit-existing-project.md` |
+| **Mode D — Audit & Improve AI Skills** | Evaluate, benchmark, and refactor external `SKILL.md`, `AGENTS.md`, `CLAUDE.md`, or `.cursorrules` toolkits | `workflows/audit-skill.md`, `workflows/improve-skill.md`, `npm run audit-skill` |
+
+---
+
+## Universal Model Elevation Layer
+
+ShipCraft adapts execution to the model's real capabilities (`core/07-model-elevation-profiles.md`) **without ever lowering security, testing, or verification standards**:
+- **`Standard`:** Frontier reasoning models (128k+ context, full tools, parallel read-only audits).
+- **`Guided`:** Mid-tier models (explicit 3–5 step checklists, state checkpoints).
+- **`Constrained`:** Small/weak/local models (7B–35B, 8k–32k context) — single micro-step per turn, zero parallelism, bounded reads, and a persistent `.shipcraft-state.md` Running Anchor.
 
 ---
 
 ## Quick Install (Works Everywhere)
 
-### Option 1: Universal `skills` CLI (`agentskills.io`)
-Works across Claude Code, OpenAI Codex, Gemini CLI, Antigravity, Cursor, GitHub Copilot, Windsurf, Kimi, and OpenCode:
 ```bash
+# Option 1: Universal skills CLI (agentskills.io)
 npx skills add <your-github-username>/ShipCraft
-```
 
-### Option 2: Clone & Run Zero-Dependency Installer (Global or Per-Project)
-```bash
+# Option 2: Clone & run zero-dependency installer (global or per-project)
 git clone https://github.com/<your-github-username>/ShipCraft.git
 cd ShipCraft
-
-# Install globally into ~/.agents/ (available across all projects)
-./install.sh --global
-
-# OR install into a specific project for all supported agents
-./install.sh --target all --dest /path/to/your-project
-
-# Preview without writing files first
-./install.sh --target cursor --dest /path/to/your-project --dry-run
+./install.sh --global                                    # Global (~/.agents/)
+./install.sh --target all --dest /path/to/your-project   # Per-project (all agents)
 ```
 
-### Option 3: Native Platform Plugins
-| Platform | Native Install / Discovery |
-|---|---|
-| **Claude Code** | `/plugin marketplace add <your-github-username>/ShipCraft` → `/plugin install shipcraft` |
-| **Google Gemini CLI / Antigravity** | `gemini extensions install https://github.com/<your-github-username>/ShipCraft` or `.antigravity-plugin/plugin.json` |
-| **OpenAI Codex** | Native `.codex-plugin/plugin.json` + `AGENTS.md` + `.agents/skills/` |
-| **Cursor** | Native `.cursor-plugin/plugin.json` or `./install.sh --target cursor --dest <project>` |
-| **GitHub Copilot** | `./install.sh --target copilot --dest <project>` (`.github/copilot-instructions.md` + scoped rules) |
-| **Windsurf** | `./install.sh --target windsurf --dest <project>` (`.windsurf/rules/`) |
-| **Kimi Code CLI** | Native `.kimi-plugin/plugin.json` |
-| **DeepSeek / GLM / Other CLIs** | `./install.sh --target deepseek --dest <project>` (`AGENTS.md` + `.deepcode/SYSTEM_PROMPT.md`) |
+Native manifests included for **Claude Code** (`.claude-plugin/`), **OpenAI Codex** (`.codex-plugin/`), **Google Gemini CLI / Antigravity** (`.antigravity-plugin/`, `gemini-extension.json`), **Cursor** (`.cursor-plugin/`, `.mdc`), **GitHub Copilot** (`.github/copilot-instructions.md`), **Windsurf** (`.windsurf/rules/`), **Kimi** (`.kimi-plugin/`), **DeepSeek / GLM**, and any `AGENTS.md` / `agentskills.io` harness.
 
 ---
 
-## Try It Right Away (Example Prompts)
+## What's Inside (v2.0)
 
-Once installed, prompt your AI agent naturally:
-
-- **Autonomous Idea Discovery:** *"Use ShipCraft to research underserved markets and propose 5 validated product opportunities."*
-- **New Product (Full Lifecycle):** *"I want to build a B2B invoice reconciliation tool. Use ShipCraft — start with discovery, competitor intelligence, and UX/architecture before writing any code."*
-- **Existing Codebase Upgrade:** *"Use ShipCraft to audit and incrementally improve this codebase's UX, architecture, and test coverage."*
-- **Pre-Launch 7-Hat Audit:** *"Run ShipCraft's 7-hat Internal Product Audit and security audit on this repository."*
-
----
-
-## What's Inside
-
-- **`core/`** — Operating Constitution (epistemic rigor, anti-sycophancy), 11-Phase Lifecycle & Hard Gates 1–3, Capability Detection & Graceful Fallbacks, Anti-Slop Standards, and Continuous Improvement Protocol.
-- **`skills/`** — **20 modular `agentskills.io` skills** (`<= 150 lines` each for lean progressive disclosure): Orchestrator, Product Discovery, Market Research, Competitor Intelligence, Product Management, UX Research, UI Design, System Design, Web/Mobile/Backend/Database/API Engineering, Security Audit, Performance Engineering, Testing & QA, DevOps/CI-CD, 7-Hat Product Audit, Existing Project Improvement, and Skill Maintenance.
-- **`references/`** — Searchable **50-product industry knowledge base** across 11 categories (`npm run search-kb -- <keyword>`), system design patterns, modern SDLC practices, Apple HIG / Material 3 / WCAG 2.2 AA guides, stack trade-off matrices, and OWASP checklists.
-- **`templates/` & `workflows/`** — Adaptive `docs/00..20` templates, competitor screen-flow & negative-review sheets, threat models, QA reports, 7-hat audit reports, and 7 end-to-end workflows.
-- **`adapters/` & `scripts/`** — Single canonical source of truth with deterministic generated adapters (`npm run build:adapters`), health diagnostics (`npm run doctor`), and automated tests (`npm test`).
+- **`core/` (8 files):** Operating Constitution, 11-Phase Lifecycle & Gates, Capability Detection, Anti-Slop Standards, Continuous Improvement, **13-Dimension Quality Rubric & P0–P3 Prioritization**, **8-Pass Engineering Loop**, and **Model Elevation Profiles**.
+- **`skills/` (24 modular `agentskills.io` skills, all `<= 150` lines):** Full lifecycle + `existing-product-audit`, `legacy-modernization`, `skill-audit`, and `skill-improvement`.
+- **`references/` (19 files):** Searchable **50-product industry knowledge base** (11 categories), **Agent Capability Matrix**, system design patterns, modern SDLC, HIG/M3/WCAG design principles, stack matrices, and OWASP checklists.
+- **`templates/` (17 files) & `workflows/` (13 standalone workflows):** Adaptive `docs/00..20`, Baseline Quality Report, Modernization Roadmap (`Keep/Improve/Refactor/Replace/Remove`), `.shipcraft-state.md` anchor, Skill Audit Report, and 7-Hat Product Audit.
+- **`benchmarks/` & `scripts/`:** 10-scenario Skill Benchmark Suite, 13-dim Rubric JSON, runnable fixtures (`weak-skill`, `flawed-api-app`), plus `audit-skill.mjs`, `doctor.mjs`, `search-kb.mjs`, `build-adapters.mjs`, and `install.mjs`.
 
 ---
 
-## Verify Locally
+## Verify & Use CLI Tools Locally
 
 ```bash
-npm run doctor                 # Check manifests, 20 skills, 50 KB products, and links
-npm test                       # Run full compatibility, workflow & quality test suite
-npm run search-kb -- --list    # Browse all 11 industry categories (50 products)
-npm run search-kb -- fintech   # Search by category, keyword, or company
+npm run doctor                           # Health check (24 skills, 9 manifests, 50 KB products, benchmarks)
+npm test                                 # Full compatibility, workflow, quality & benchmark test suite
+npm run audit-skill -- .                 # Audit ShipCraft itself (or pass any external skill repo path)
+npm run search-kb -- --list              # Browse all 50 industry product benchmarks
 ```
 
 ---
 
-## Contributing, Security & License
+## License & Governance
 
-- **License:** [MIT License](LICENSE)
-- **Credits & Standards:** [CREDITS.md](CREDITS.md)
-- **Contributing:** [CONTRIBUTING.md](CONTRIBUTING.md)
-- **Security Policy:** [SECURITY.md](SECURITY.md)
+- **License:** [MIT License](LICENSE) | **Credits:** [CREDITS.md](CREDITS.md) | **Contributing:** [CONTRIBUTING.md](CONTRIBUTING.md) | **Security:** [SECURITY.md](SECURITY.md)

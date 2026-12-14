@@ -1,7 +1,7 @@
 {
   "name": "shipcraft",
-  "displayName": "ShipCraft — Universal AI Product Engineering",
-  "version": "1.0.0",
+  "displayName": "ShipCraft \u2014 Universal AI Product Engineering",
+  "version": "2.0.0",
   "description": "Universal AI product engineering skill system: from idea discovery, competitor intelligence, and human-centered UX to architecture, production code, security audits, QA, and 7-hat product audits.",
   "category": "Developer Tools",
   "license": "MIT",
@@ -21,7 +21,7 @@
   ],
   "suggestedPrompts": [
     "Help me discover and validate a unique product opportunity",
-    "I have a product idea — walk me through discovery, competitor research, design, and architecture before coding",
+    "I have a product idea \u2014 walk me through discovery, competitor research, design, and architecture before coding",
     "Run a 7-hat product, UX, architecture, and security audit on this repository"
   ],
   "skills": "./skills/"
