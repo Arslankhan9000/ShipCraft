@@ -3,6 +3,50 @@
 All notable changes to ShipCraft are documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Semantic Versioning.
 
+## [2.5.0] - 2026-12-16
+
+### Added
+- **Visual, Animation-Video & Design-URL Reference Engineering (`skills/visual-reference-engineering/SKILL.md`, `references/design-principles/visual-and-motion-deconstruction.md`):**
+  - 8-Point Image Deconstruction Spec (grid, spacing, surface stack, color proportions, typography ramp, radii, iconography, hidden states).
+  - Frame-by-frame UI/UX animation video analysis + zero-dependency `scripts/extract-keyframes.mjs` (`ffmpeg`/`ffprobe` wrapper with graceful fallback, bundled into `.agents/scripts/` on install).
+  - Priority URL routing for **Figma** (Figma MCP → REST/export), **Dribbble**, **Behance**, and **Pinterest** with strict Pattern-Not-Plagiarism copyright safety and honest login/CAPTCHA fallbacks.
+  - 8-Checkpoint Side-by-Side Pixel-Fidelity verification loop.
+
+## [2.4.0] - 2026-12-16
+
+### Added
+- **Deterministic Craft, Code, Anti-AI & Security Checker (`scripts/check-craft.mjs`):** Zero-dependency static scanner (bundled into `.agents/scripts/` on install) catching hardcoded secrets, SQLi, XSS, `transition: all`, `overflow-x: hidden`, dead AI stub handlers, banned AI copy clichés, bloated files (`>350` lines), and catch-all `utils` dumping grounds — plus optional live Playwright DOM/overflow check (`--url`).
+- **Executable Benchmark Runner & Measured Report (`scripts/run-benchmarks.mjs`, `benchmarks/BENCHMARK_REPORT.md`):** Reproducible measurements for Tier-1 token footprint, Mode D skill audit detection, Mode B/C craft/security detection, and equivalent-workload $O(n^2)$ vs. $O(n)$ performance speedup.
+- **10 Unbreakable Iron Laws, Human-First / Anti-AI UX (`references/design-principles/human-first-and-anti-ai.md`), and Human-Grade Code & Clean Directory Rules (`references/engineering-practices/human-grade-code-and-structure.md`).**
+
+## [2.3.0] - 2026-12-16
+
+### Added
+- **Free Cross-Stack Mobile Craft & Modern Motion Manual (`references/mobile-craft/cross-stack-mobile-motion.md`):** Free Appllama-level flow research playbook (no paid MCP required), Responsive (velocity-seeded spring) vs. Narrative motion physics, and exact modern idioms for **Compose Multiplatform (KMP/CMP)**, **Android Native (Jetpack Compose + Material 3 Expressive)**, **iOS Native (SwiftUI + iOS 26 Liquid Glass fallback)**, and **Expo / React Native (Reanimated + Gesture Handler + FlashList v2)**.
+- **Proven OSS & Official Examples First Catalog (`references/mobile-craft/proven-oss-libraries.md`):** Curated top GitHub reference apps and battle-tested OSS libraries across CMP, Android, iOS, Expo/RN, and Web, paired with **Iron Law #7** in `core/08-iron-laws-and-anti-rationalization.md` forbidding agents from hand-rolling custom controls/animations from scratch.
+
+### Improved
+- Upgraded `skills/mobile-engineering/SKILL.md`, `AGENTS.md`, and generated platform adapters to enforce Proven-OSS-First and Cross-Stack Mobile Motion across all agents.
+
+## [2.2.0] - 2026-12-16
+
+### Added
+- **Iron Laws, Root-Cause Debugging & Anti-Rationalization (`core/08-iron-laws-and-anti-rationalization.md`):**
+  - 6 Unbreakable Iron Laws (No Code Before Understanding, No Fixes Without Root Cause + 3-Fix Stop Rule, Surgical Diffs Only, Goal-Driven Verification Loops, No UI Sign-Off Without Render Inspection, No Completion Claims Without Fresh Command Output).
+  - Explicit Anti-Rationalization Table blocking common LLM excuses to skip tests, screenshots, root-cause tracing, or scope boundaries.
+
+### Improved
+- Wired the Iron Laws directly into `AGENTS.md`, `skills/existing-project-improvement/SKILL.md`, `skills/testing-qa/SKILL.md`, and all generated platform adapters (Cursor, Copilot, Windsurf, DeepSeek/GLM).
+
+## [2.1.0] - 2026-12-15
+
+### Added
+- **Diamond Craft Floor (`references/design-principles/craft-floor.md`):** Unbreakable mechanical UI/UX laws, explicit banned AI-slop list (nested cards, tracked-caps eyebrows, one-sided accent bars, emoji-as-icons, `transition: all`, gradient text), Native Mobile Fidelity Laws (native controls, continuous corners, push-vs-replace one-way doors, dynamic safe areas, keyboard glide), Refinement vs. Redesign law, and Surface-Mode Ambition Scaling (`Persuade/Experience` vs. `Operate/Read`).
+- **Live Visual & Simulator Iteration Loop (`references/design-principles/visual-iteration-loop.md`):** Diagnose exact Top-3 Deficits → 6-line checkable visual spec → 5 Surgical Verbs (`Critique`, `Distill`, `Clarify`, `Harden`, `Polish`) → Live Browser & Mobile Device Matrix verification + 1-step-before/after flow walk.
+
+### Improved
+- Upgraded `ui-design`, `existing-project-improvement`, `web-engineering`, `mobile-engineering`, `workflows/redesign-product.md`, and generated Cursor/Copilot adapters to mandate concrete visual craft, surgical existing-product fixes, and live render verification.
+
 ## [2.0.0] - 2026-12-14
 
 ### Added

@@ -32,7 +32,7 @@ function parseArgs(argv) {
 function rewriteInstalledPaths(content, prefix) {
   return content
     .replace(/`(skills|core|references|templates|workflows)\//g, `\`${prefix}$1/`)
-    .replace(/node scripts\/search-kb\.mjs/g, `node ${prefix}scripts/search-kb.mjs`);
+    .replace(/node scripts\/(search-kb|check-craft|extract-keyframes)\.mjs/g, `node ${prefix}scripts/$1.mjs`);
 }
 
 function copySafe(src, dst, { dryRun, force, rewritePrefix = '' }, actions) {
@@ -77,12 +77,9 @@ function main() {
     for (const dir of ['core', 'skills', 'references', 'templates', 'workflows']) {
       copySafe(path.join(ROOT, dir), path.join(globalBase, dir), opts, actions);
     }
-    copySafe(
-      path.join(ROOT, 'scripts/search-kb.mjs'),
-      path.join(globalBase, 'scripts/search-kb.mjs'),
-      opts,
-      actions
-    );
+    for (const s of ['scripts/search-kb.mjs', 'scripts/check-craft.mjs', 'scripts/extract-keyframes.mjs']) {
+      copySafe(path.join(ROOT, s), path.join(globalBase, s), opts, actions);
+    }
     copySafe(
       path.join(ROOT, 'AGENTS.md'),
       path.join(globalBase, 'SHIPCRAFT_AGENTS.md'),
@@ -108,12 +105,9 @@ function main() {
   for (const dir of ['core', 'skills', 'references', 'templates', 'workflows']) {
     copySafe(path.join(ROOT, dir), path.join(sharedBase, dir), opts, actions);
   }
-  copySafe(
-    path.join(ROOT, 'scripts/search-kb.mjs'),
-    path.join(sharedBase, 'scripts/search-kb.mjs'),
-    opts,
-    actions
-  );
+  for (const s of ['scripts/search-kb.mjs', 'scripts/check-craft.mjs', 'scripts/extract-keyframes.mjs']) {
+    copySafe(path.join(ROOT, s), path.join(sharedBase, s), opts, actions);
+  }
 
   const rwOpts = { ...opts, rewritePrefix: '.agents/' };
   copySafe(path.join(ROOT, 'AGENTS.md'), path.join(dest, 'AGENTS.md'), rwOpts, actions);

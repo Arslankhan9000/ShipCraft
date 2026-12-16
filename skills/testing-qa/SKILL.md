@@ -30,7 +30,8 @@ Verify real user journeys, business rules, failure paths, and regressions using 
    - **Integration & API:** Real DB/migration tests, API contract validation, authn/authz failures, rate-limit and error envelopes.
    - **End-to-End & UI:** Complete user journeys from onboarding/auth through core workflows — testing both **happy paths** and **unhappy paths** (invalid inputs, empty states, network failure, denied permissions).
    - **Accessibility & Regression:** Keyboard/ARIA checks on key views; regression test for every bug fixed.
-3. **Execute & Report Honestly (`../../templates/testing/qa-report.md`):**
+3. **Execute & Report Honestly (`../../templates/testing/qa-report.md` & `../../core/08-iron-laws-and-anti-rationalization.md`):**
+   - **Iron Law:** NO completion claims without fresh verification output run *after* the final edit. For bug fixes, write a failing test that reproduces the bug *first*, then verify it passes after the fix.
    - Run the actual test commands and record exact pass/fail counts, coverage (where meaningful), unresolved bugs, critical defects, and known limitations.
    - **Hard Prohibition:** Never fabricate passing test results. If the environment cannot run a suite (e.g., no mobile emulator), state it explicitly.
 

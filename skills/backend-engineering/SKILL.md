@@ -30,7 +30,7 @@ Build reliable, observable, maintainable server-side software with clear domain 
 5. **Observability by Default:**
    - Structured JSON logs with correlation/request IDs — **never log passwords, tokens, PII, or raw secrets**.
    - Health/readiness endpoints (`/healthz`, `/readyz`), latency/error-rate metrics, and actionable error context.
-6. **Code Hygiene (`../../core/03-anti-slop-standards.md`):** Reuse existing modules and stdlib; eliminate dead code, god classes, and redundant dependencies.
+6. **Human-Grade Code & Clean Directories (`../../core/03-anti-slop-standards.md` & `../../references/engineering-practices/human-grade-code-and-structure.md`):** Reuse existing modules and stdlib; keep functions `<= 30–40` lines, files `<= 250–300` lines, nesting `<= 3` via early returns; comment WHY not WHAT; keep idiomatic feature/layer folders (zero god classes or catch-all `utils` dumping grounds).
 
 ## Outputs
 - Modular backend source code, typed config loader, background workers (if needed), structured logging/health checks, and unit/integration tests.

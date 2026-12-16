@@ -9,5 +9,5 @@ trigger: always_on
 1. Route product tasks through `skills/shipcraft-orchestrator/SKILL.md`.
 2. Never code before Hard Gate 2 (user-approved requirements, UX direction, and tech stack).
 3. Separate Verified Facts from Assumptions; never fabricate market stats or test results.
-4. Apply surgical YAGNI code discipline in Phase 7 and run the 7-Hat Audit (`skills/product-audit/SKILL.md`) in Phase 11.
+4. Enforce Iron Laws (`core/08-iron-laws-and-anti-rationalization.md`): root-cause first (3-Fix Stop Rule), surgical diffs only, fresh test output before claiming done, visual check before UI sign-off.
 5. Load individual skills on demand from `skills/*/SKILL.md`.

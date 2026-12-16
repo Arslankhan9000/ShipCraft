@@ -1,47 +1,43 @@
 ---
 name: ui-design
-description: Human-centered UI design system, visual hierarchy, platform-native conventions (Apple HIG, Material 3 Expressive, modern web), accessibility, and anti-slop critique. Use in Phase 4 after UX flows are defined, or when redesigning a generic/cluttered interface. Do not use for backend-only or non-UI tasks.
+description: Diamond-grade human-centered UI/UX design, critique, refinement, and redesign engine for Web, iOS, Android, and Cross-Platform apps. Enforces the unbreakable Craft Floor, native fidelity laws, 5 surgical upgrade verbs (Critique, Distill, Clarify, Harden, Polish), and live visual/simulator verification. Use when designing, fixing, polishing, or redesigning any UI. Do not use for backend-only or non-UI tasks.
 license: MIT
 metadata:
-  version: "1.0.0"
-  phase: "4"
+  version: "2.1.0"
+  phase: "4,mode-b"
   category: "design"
 ---
 
-# Human-Centered UI Design & Design Systems
+# Diamond UI/UX Design & Visual Craft Engine
 
-Create deliberate, accessible, platform-respectful interfaces that look crafted by a senior product designer — never generic AI templates.
+Produce interfaces that hold up side-by-side against top category-leading apps — never generic AI templates or superficial gradient swaps.
 
 ## When to Use / Not Use
-- **Use:** Establishing a product's visual direction, design tokens, component system, responsive behavior, motion rules, or critiquing/polishing UI.
-- **Do not use:** Backend-only services, database migrations, or non-UI scripts.
+- **Use:** Designing new screens, fixing weak/cluttered existing UI, redesigning an app, establishing design tokens (`DESIGN.md`), or auditing visual hierarchy, copy, motion, and accessibility.
+- **Do not use:** Backend-only APIs, DB migrations, or non-UI scripts.
 
-## Inputs
-- `docs/00-product-vision.md`, `docs/08-user-flows.md`, `docs/09-screen-inventory.md`, target platforms.
+## Mandatory References (Load Immediately)
+- `../../references/design-principles/craft-floor.md` — Unbreakable mechanical floor, banned slop list, native fidelity laws, Refinement vs. Redesign law.
+- `../../references/design-principles/human-first-and-anti-ai.md` — Everyday-human 3-second clarity, plain language, zero track-breaking friction, banned AI copy/visual/code tells, and strict design-system governance.
+- `../../references/design-principles/visual-iteration-loop.md` — Diagnose Top-3 Deficits → Pattern Spec → 5 Surgery Verbs → Live Browser/Simulator Screenshot Loop.
+- `../../references/design-principles/platform-guidelines.md`, `../../references/design-principles/ux-and-accessibility.md`, & `../../references/design-principles/web-and-mobile-motion-catalog.md`.
 
 ## Execution Steps
-1. **Establish Design Direction (`docs/10-ux-design-system.md`):**
-   - Define brand personality, density mode (editorial, focused utility, dense workspace, consumer mobile), and target platform conventions (`../../references/design-principles/platform-guidelines.md`):
-     - iOS/macOS → Apple Human Interface Guidelines (native navigation, Dynamic Type, safe areas, haptics).
-     - Android → Material Design 3 & Material 3 Expressive (color roles, adaptive layouts, touch targets).
-     - Web → Semantic HTML, responsive breakpoints, keyboard-first focus rings, reduced-motion support.
-2. **Define Three-Layer Design Tokens:**
-   - **Primitive tokens:** Color ramp, type families, spacing scale (4/8px rhythm), radii, elevation/borders.
-   - **Semantic tokens:** `surface-primary`, `text-secondary`, `accent-action`, `status-danger` (light + dark mode).
-   - **Component tokens:** Button, input, sheet, modal, table, navigation bar specs + interactive states (`default`, `hover`, `focus-visible`, `active`, `disabled`, `error`).
-3. **Apply Anti-Slop Critique (`../../core/03-anti-slop-standards.md`):**
-   - Reject unmotivated neon/purple gradients, excessive glassmorphism, generic 4-card KPI dashboards, inconsistent spacing, arbitrary icons, and decorative motion.
-   - Ensure strong visual hierarchy (clear primary CTA, scannable typography, generous purposeful whitespace).
-4. **Verify Accessibility (WCAG 2.2 AA Minimum):**
-   - Color contrast >= 4.5:1 (normal text), >= 3:1 (large text & UI controls); touch targets >= 44×44pt (iOS) / 48×48dp (Android); full keyboard & screen-reader semantics; `prefers-reduced-motion` honored.
-5. **Visual Finish Gate (During Implementation):** When browser/simulator tools are available, inspect rendered screenshots across mobile, tablet, and desktop viewports before signing off.
+1. **Determine Mode & Surface Scale (`craft-floor.md` §1):**
+   - **Refinement** (preserve incumbent identity, copy & working behavior; elevate surgically) vs. **Redesign** (replace broken visual world cleanly — never split the difference).
+   - **Persuade/Experience** (bold POV, signature focal moment on screen 1) vs. **Operate/Read** (calm precision, ONE primary CTA, zero decorative clutter).
+2. **Diagnose Before Drawing (`visual-iteration-loop.md` Step 1–2):**
+   - For existing UI: boot/inspect the real screen first and name the **exact Top 3–5 concrete defects** (`file:line` + visual evidence).
+   - Study winning category patterns (live MCP like Appllama if connected, or `references/industry-products/`) and write a **6-line checkable visual spec** (every line verifiable in a screenshot).
+3. **Enforce the Unbreakable Craft Floor (`craft-floor.md` §2–4):**
+   - Semantic tokens only (Light + Dark day one); zero nested cards; zero tracked-caps eyebrows; zero one-sided accent bars; zero emoji-as-icons (SF Symbols / Material Symbols / clean SVG); zero `transition: all`; native mobile controls + continuous corners + push-vs-replace one-way door navigation; WCAG 2.2 AA contrast & Dynamic Type AX5 / 200% zoom.
+4. **Execute the 5 Surgical Verbs (`visual-iteration-loop.md` Step 3):**
+   - **`Critique`** (Nielsen 10 heuristics, flag >4 visible options) → **`Distill`** (cut 30% noise & redundant chrome) → **`Clarify`** (hierarchy, spacing rhythm, action copy) → **`Harden`** (loading, empty, error, offline, keyboard glide, double-tap guard) → **`Polish`** (optical balance, spring motion, haptics).
+5. **Live Visual & Flow Verification Loop (`visual-iteration-loop.md` Step 4):**
+   - Capture real rendered screenshots across target viewports/devices (Web: 1280×800 + 390×844; Mobile: iPhone Pro + SE + Pixel; Light + Dark) → batch-fix all visible defects → walk 1 step before & 1 step after in the flow. If runtime is unavailable, disclose explicitly.
 
 ## Outputs
-- `docs/10-ux-design-system.md` (design direction, token table, component specs, responsive & a11y rules).
-
-## References & Templates
-- `../../references/design-principles/platform-guidelines.md`
-- `../../references/design-principles/ux-and-accessibility.md`
+- Checkable visual spec / updated `DESIGN.md` tokens, production UI changes, and before-vs-after visual verification evidence.
 
 ## Validation & Exit Criteria
-- Complete token system defined, platform conventions respected, zero anti-slop patterns, WCAG 2.2 AA requirements explicit, every screen in `docs/09` covered.
+- Zero Craft Floor violations; all 5 surgery verbs addressed; every screen state (`loading`/`empty`/`error`/`offline`) wired; real visual check executed (or explicit runtime limitation disclosed).

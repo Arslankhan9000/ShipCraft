@@ -1,6 +1,6 @@
 {
   "name": "shipcraft",
-  "version": "2.0.0",
+  "version": "2.5.0",
   "description": "Universal AI Product Engineering, Modernization & Intelligence System — create, improve, audit, and modernize products and AI skills across every major coding agent and model tier.",
   "type": "module",
   "license": "MIT",
@@ -54,8 +54,11 @@
   },
   "scripts": {
     "audit-skill": "node scripts/audit-skill.mjs",
+    "benchmark": "node scripts/run-benchmarks.mjs",
     "build:adapters": "node scripts/build-adapters.mjs",
+    "check-craft": "node scripts/check-craft.mjs",
     "doctor": "node scripts/doctor.mjs",
+    "extract-keyframes": "node scripts/extract-keyframes.mjs",
     "search-kb": "node scripts/search-kb.mjs",
     "test": "node tests/run-all.mjs"
   }

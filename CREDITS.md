@@ -17,7 +17,8 @@ ShipCraft is an original, MIT-licensed universal AI product engineering system. 
 | `mattpocock/skills` | MIT | `SCOPE.md` / `.out-of-scope` discipline, adversarial spec questioning, and domain modeling focus. |
 | `addyosmani/agent-skills` | MIT | Clean full-SDLC skill modularity and separation of repo-maintainer instructions from user skills. |
 | `garrytan/gstack` | MIT | Multi-role product organization lenses and explicit degraded-mode fallback when helper tools are absent. |
-| `pbakaus/impeccable` | Apache-2.0 | Concise anti-slop design critique vocabulary and explicit negative-trigger clauses. |
+| `appllama/appllama-skills` | MIT | Study-real-apps-first pattern extraction, native mobile fidelity laws (controls, continuous corners, push-vs-replace one-way doors), and full-motion simulator iteration loop (`improve-a-screen`). |
+| `pbakaus/impeccable` | Apache-2.0 | Unbreakable craft floor, Refinement vs. Redesign law, Surface-Mode ambition scaling, and the 5 surgical verbs (`Critique`, `Distill`, `Clarify`, `Harden`, `Polish`). |
 | `Leonxlnx/taste-skill` | MIT | Browser/visual finish-gate verification for UI engineering. |
 | `nextlevelbuilder/ui-ux-pro-max-skill` | MIT | Local searchable structured knowledge bases to avoid context bloat. |
 | `mvanhorn/last30days-skill` | MIT | Capability `doctor` diagnostics and optional-environment degradation for live research. |

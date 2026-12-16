@@ -1,19 +1,21 @@
-# Workflow: UI/UX Modernization & Product Redesign
+# Workflow: UI/UX Modernization & Product Redesign (Diamond Edition)
 
 > **Operating Mode:** Mode B (Improve Existing Product)  
-> **Core Rule:** Never just swap colors, add gradients, or sprinkle glassmorphism. Fix real usability, navigation, hierarchy, accessibility, and missing-state problems.
+> **Core Rule:** Never just swap colors, add gradients, or sprinkle glassmorphism. Enforce `../references/design-principles/craft-floor.md` and `../references/design-principles/visual-iteration-loop.md`.
 
-## Execution Steps (8-Pass Loop)
+## Execution Steps
 
-1. **Screen Inventory & Real Inspection (`skills/existing-product-audit` + `skills/ux-research`):**
-   - Inspect live screens/screenshots (via browser/simulator if available) and source components.
-   - Inventory all screens, navigation paths, forms, onboarding, and missing states (`empty`, `loading`, `error`, `offline`).
-2. **Usability & Anti-Slop Audit (`skills/ui-design` + `core/03-anti-slop-standards.md`):**
-   - Diagnose *why* the current UI feels weak: unclear primary action, inconsistent spacing/typography, broken hierarchy, high form friction, WCAG 2.2 AA contrast/keyboard failures, or platform-convention violations (Apple HIG / Material 3 / Web).
-3. **Design Direction & System Upgrade (`docs/10-ux-design-system.md`):**
-   - Define cohesive semantic tokens (primitive → semantic → component), clean information architecture, and updated component specs.
-   - Present before/after strategy and obtain user approval before broad UI rewrites.
-4. **Incremental Implementation (`skills/web-engineering` or `skills/mobile-engineering`):**
-   - Implement token layer first → navigation shell → highest-impact screens → edge states, preserving working business logic and tests.
-5. **Visual & Accessibility Verification (`skills/testing-qa`):**
-   - Compare before-and-after screenshots across mobile/tablet/desktop viewports when browser/device tools exist (never claim pixel-perfect results without visual verification); verify keyboard, screen reader, and reduced-motion behavior.
+1. **Boot & Diagnose Top 3–5 Concrete Deficits (`visual-iteration-loop.md` Step 1):**
+   - Launch the live app (browser / iOS Simulator / Android Emulator) and capture current screenshots.
+   - Name the exact top 3–5 concrete defects with `file:line` + visual evidence (e.g., flat hierarchy, nested cards, non-native controls, CTA below fold on SE, missing empty/error/offline states).
+   - Declare **Refinement** (preserve incumbent brand/copy/behavior) vs. **Redesign** (replace broken visual world cleanly — never split the difference) and **Surface Mode** (`Persuade/Experience` vs. `Operate/Read`).
+2. **Benchmark Winning Category Patterns (`visual-iteration-loop.md` Step 2):**
+   - Study top category-leading screens (via live MCP like Appllama if connected, or `node scripts/search-kb.mjs <category>`).
+   - Write a **6-line checkable visual spec** (layout skeleton, hierarchy order, native control choices, spacing/flattening, token mapping, motion & edge states) — every line verifiable in a screenshot.
+3. **Apply the 5 Surgical Verbs (`skills/ui-design`):**
+   - **`Critique`** (Nielsen heuristics + flag decision points with >4 options) → **`Distill`** (cut 30% noise, flatten nested cards, delete eyebrows/redundant borders) → **`Clarify`** (spacing rhythm, contrast >=4.5:1, action copy) → **`Harden`** (loading, empty, error, offline, keyboard glide, Dynamic Type AX5 / 200% zoom, double-tap guard) → **`Polish`** (optical alignment, continuous corners, spring motion, haptics).
+4. **Implement Incrementally (`skills/web-engineering` or `skills/mobile-engineering`):**
+   - Update semantic tokens (`DESIGN.md` / theme) first → navigation shell → highest-impact screens → edge states, preserving working business logic and tests.
+5. **Live Visual & Flow Verification Loop (`visual-iteration-loop.md` Step 4):**
+   - Re-capture screenshots across target viewports/devices (Web: 1280×800 + 390×844; Mobile: iPhone Pro + SE + Pixel; Light + Dark) and walk 1 step before & 1 step after in the flow.
+   - Batch-fix every visible defect until an honest side-by-side holds up against top category apps (never stop at "slightly better than broken"). Disclose explicitly if runtime visual tools were unavailable.

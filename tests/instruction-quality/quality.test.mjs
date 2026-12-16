@@ -8,10 +8,10 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '../..');
 
-test('all 24 skills satisfy agentskills.io schema, <=150-line budget, and negative triggers', () => {
+test('all 25 skills satisfy agentskills.io schema, <=150-line budget, and negative triggers', () => {
   const skillsDir = path.join(ROOT, 'skills');
   const dirs = fs.readdirSync(skillsDir, { withFileTypes: true }).filter((d) => d.isDirectory());
-  assert.equal(dirs.length, 24, `Expected 24 skills, found ${dirs.length}`);
+  assert.equal(dirs.length, 25, `Expected 25 skills, found ${dirs.length}`);
 
   for (const d of dirs) {
     const p = path.join(skillsDir, d.name, 'SKILL.md');
@@ -40,7 +40,7 @@ test('audit-skill.mjs scores ShipCraft 100/100 and catches defects in weak-skill
   const selfJson = JSON.parse(
     execFileSync('node', [path.join(ROOT, 'scripts/audit-skill.mjs'), ROOT, '--json'], { encoding: 'utf8' })
   );
-  assert.equal(selfJson.skillCount, 24);
+  assert.equal(selfJson.skillCount, 25);
   assert.equal(selfJson.staticScore, 100, `Expected ShipCraft self-audit 100/100, got ${selfJson.staticScore}: ${JSON.stringify(selfJson.findings)}`);
   assert.equal(selfJson.findings.length, 0);
 
@@ -66,4 +66,27 @@ test('benchmark schemas (10 scenarios, 13 rubric dimensions, 3 model profiles) a
 
   const profiles = JSON.parse(fs.readFileSync(path.join(ROOT, 'benchmarks/model-compatibility/profiles.json'), 'utf8'));
   assert.ok(profiles.profiles.standard && profiles.profiles.guided && profiles.profiles.constrained);
+});
+
+test('check-craft.mjs catches seeded P0 security defects in flawed-api-app and run-benchmarks.mjs passes', () => {
+  const craftJson = JSON.parse(
+    execFileSync(
+      'node',
+      [path.join(ROOT, 'scripts/check-craft.mjs'), path.join(ROOT, 'benchmarks/fixtures/flawed-api-app'), '--json'],
+      { encoding: 'utf8' }
+    )
+  );
+  assert.ok(craftJson.counts.P0 >= 2, `Expected >=2 P0 findings on flawed-api-app, got ${craftJson.counts.P0}`);
+
+  const benchJson = JSON.parse(
+    execFileSync('node', [path.join(ROOT, 'scripts/run-benchmarks.mjs')], { encoding: 'utf8' })
+  );
+  assert.equal(benchJson.selfAudit.score, 100);
+  assert.equal(benchJson.perfBench.matchesExact, true);
+  assert.ok(benchJson.tokenBudget.estimatedTier1Tokens < 3000);
+
+  const kfHelp = execFileSync('node', [path.join(ROOT, 'scripts/extract-keyframes.mjs'), '--help'], {
+    encoding: 'utf8',
+  });
+  assert.match(kfHelp, /Usage: node scripts\/extract-keyframes\.mjs/);
 });

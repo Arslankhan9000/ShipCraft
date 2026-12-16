@@ -71,9 +71,10 @@ ${coreBanner}
 
 Never rush into writing application code from a short prompt. Operate as a complete product engineering organization:
 1. Route new products, idea research, brownfield upgrades, and audits via \`skills/shipcraft-orchestrator/SKILL.md\`.
-2. Enforce **Hard Gate 1** (Discovery & Research before planning), **Hard Gate 2** (User approval of specs, UX, and tech stack before coding), and **Hard Gate 3** (7-Hat Product Audit before declaring done).
-3. Separate Verified Facts, Recommendations, Assumptions, and Open Questions. Never fabricate market stats, competitor internals, or passing tests.
-4. Load only the skill(s) needed for the active phase from \`skills/*/SKILL.md\`.
+2. Enforce **Hard Gate 1** (Discovery/Baseline before planning), **Hard Gate 2** (User approval of specs, UX, and tech stack before coding), and **Hard Gate 3** (7-Hat Product Audit before declaring done).
+3. **Iron Laws (\`core/08-iron-laws-and-anti-rationalization.md\`):** No fixes without root-cause investigation first (3-Fix Stop Rule); surgical diffs only (never edit unrelated code); reproduce bugs with a failing test first; no UI sign-off without inspecting the render; no completion claims without fresh verification output.
+4. Separate Verified Facts, Recommendations, Assumptions, and Open Questions. Never fabricate market stats, competitor internals, or passing tests.
+5. Load only the skill(s) needed for the active phase from \`skills/*/SKILL.md\`.
 
 ## Available Skills (${skills.length})
 ${skillIndexLines}
@@ -90,11 +91,14 @@ alwaysApply: false
 
 ${coreBanner}
 
-# ShipCraft UI & Accessibility Guardrails
-- Follow \`skills/ui-design/SKILL.md\` and \`core/03-anti-slop-standards.md\`.
-- Reject gratuitous gradients, excessive glassmorphism, generic 4-card dashboards, and unmotivated icons.
-- Implement every required screen state: \`default\`, \`loading\`, \`empty\`, \`error\`, \`offline\`.
-- Enforce WCAG 2.2 AA contrast, semantic HTML/native components, keyboard/screen-reader accessibility, and \`prefers-reduced-motion\`.
+# ShipCraft Diamond UI/UX & Native Fidelity Guardrails
+- Load \`skills/ui-design/SKILL.md\`, \`references/design-principles/craft-floor.md\`, \`references/design-principles/human-first-and-anti-ai.md\`, \`references/design-principles/visual-iteration-loop.md\`, and (when user shares UI images, animation videos, or Figma/Dribbble/Behance/Pinterest URLs) \`skills/visual-reference-engineering/SKILL.md\`. For mobile (CMP, Android Compose, iOS SwiftUI, Expo/RN), also load \`references/mobile-craft/cross-stack-mobile-motion.md\` + \`references/mobile-craft/proven-oss-libraries.md\`.
+- **Human-First & Zero-Friction:** 3-second clarity for everyday people, plain language (zero developer jargon), preserve user input on errors, zero permission/popup storms, <= 4 choices per decision point, zero banned AI copy clichés ("unlock", "supercharge", "seamless", "elevate").
+- **Design System Discipline:** Zero magic numbers/hex outside semantic tokens, one 4/8pt spacing scale, one icon family, one elevation style (border OR shadow), complete interactive states in Light + Dark.
+- **Proven-First Law:** Never hand-roll custom toggles, sheets, swipe physics, or image caches from scratch — use native OS controls or adapt top battle-tested OSS libraries/official samples (Web: \`React Bits\`, \`Motion Primitives\`, \`Motion.dev\`, \`Rive\`; Mobile: \`Reanimated\`, \`Pow\`, \`Compottie\`, \`Haze\`, \`Rive\`, \`nowinandroid\`, WWDC samples — see \`references/design-principles/web-and-mobile-motion-catalog.md\`).
+- **Hard Bans:** No literal colors/fonts outside semantic tokens; no nested cards; no tracked-caps eyebrows; no one-sided accent bars on rounded boxes; no emoji-as-icons (SF Symbols / Material Symbols / SVG only); no \`transition: all\`; no \`overflow-x: hidden\` / \`100vw\` traps.
+- **Refinement preserves; Redesign replaces** (never split the difference by polishing a broken layout).
+- Execute **Critique → Distill → Clarify → Harden → Polish** and verify visually in browser/simulator across shipped sizes (Light + Dark, Dynamic Type / 200% zoom, empty/loading/error/offline states).
 `
   );
 
@@ -107,7 +111,8 @@ ${coreBanner}
 
 Operate as a full product engineering organization, not a code-first prototype generator.
 - Read \`AGENTS.md\` and \`skills/shipcraft-orchestrator/SKILL.md\` before starting any product, feature, or audit.
-- Enforce **Hard Gate 1** (Discovery & Research), **Hard Gate 2** (Spec + UX + Stack approval before coding), and **Hard Gate 3** (7-Hat Final Audit).
+- Enforce **Hard Gate 1** (Discovery/Baseline), **Hard Gate 2** (Spec + UX + Stack approval before coding), and **Hard Gate 3** (7-Hat Final Audit).
+- Enforce **Iron Laws (\`core/08-iron-laws-and-anti-rationalization.md\`):** root-cause first (3-Fix Stop Rule), surgical diffs only, failing-test-first bug fixes, visual render check for UI, and fresh verification command output before claiming done.
 - Load specialized skills progressively from \`skills/<name>/SKILL.md\` and industry references via \`references/industry-products/index.json\`.
 - Never fabricate market data, competitor internals, or passing test outputs.
 
@@ -124,7 +129,8 @@ applyTo: "**/*.{ts,js,py,go,rs,sql}"
 
 ${coreBanner}
 
-# ShipCraft Backend, API & Security Guardrails
+# ShipCraft Backend, API, Security & Human-Grade Code Guardrails
+- Follow \`references/engineering-practices/human-grade-code-and-structure.md\`: concise human-grade code (functions \`<= 30–40\` lines, files \`<= 250–300\` lines, nesting \`<= 3\` via early returns, Rule of Three, comment WHY not WHAT, clean idiomatic feature/layer directories — no catch-all \`utils\`/\`misc\` dumps).
 - Validate all external inputs at boundaries; use 100% parameterized SQL queries.
 - Enforce server-side object-level authorization (prevent BOLA/IDOR) on every resource route.
 - Never hardcode secrets or log credentials/PII.
@@ -146,7 +152,7 @@ ${coreBanner}
 1. Route product tasks through \`skills/shipcraft-orchestrator/SKILL.md\`.
 2. Never code before Hard Gate 2 (user-approved requirements, UX direction, and tech stack).
 3. Separate Verified Facts from Assumptions; never fabricate market stats or test results.
-4. Apply surgical YAGNI code discipline in Phase 7 and run the 7-Hat Audit (\`skills/product-audit/SKILL.md\`) in Phase 11.
+4. Enforce Iron Laws (\`core/08-iron-laws-and-anti-rationalization.md\`): root-cause first (3-Fix Stop Rule), surgical diffs only, fresh test output before claiming done, visual check before UI sign-off.
 5. Load individual skills on demand from \`skills/*/SKILL.md\`.
 `
   );
@@ -164,6 +170,7 @@ You are operating with **ShipCraft** (Universal AI Product Engineering System).
 - Hard Gate 1: Complete Discovery + Research and let the user pick a direction.
 - Hard Gate 2: Get user approval on \`docs/\` specs, UX direction, and tech stack before writing code.
 - Hard Gate 3: Run \`skills/product-audit/SKILL.md\` (7-hat skeptical audit) before finishing.
+- Iron Laws (\`core/08-iron-laws-and-anti-rationalization.md\`): root-cause first (3-Fix Stop Rule), surgical diffs only, failing-test-first reproduction, visual render check for UI, fresh verification output before claiming done.
 
 ## Progressive Skill Index (${skills.length} Skills)
 Read only the relevant \`SKILL.md\` file when entering its phase:
